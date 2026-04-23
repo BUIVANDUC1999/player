@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: player-db-compose
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: player_evaluation
+    ports:
+      - "3308:3306"
+    volumes:
+
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
